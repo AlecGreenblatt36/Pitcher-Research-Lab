@@ -1,5 +1,5 @@
 {
- "created_at": "2026-12-06T08:43:09.829842+00:00",
+ "created_at": "2026-12-06T08:58:44.646755+00:00",
  "status": "iteration_completed",
  "runtime": "brl_engine (public code, sealed data)",
  "ledger_branch": "brl-live-data",
@@ -148,7 +148,12 @@
   "contents_verified": 260,
   "blob_fallbacks": 46,
   "bytes_verified": 207915168,
-  "requests": 384,
-  "rate_limit_remaining": 4216
+  "requests": 385,
+  "rate_limit_remaining": 3819,
+  "failures": {
+   "RemoteDisconnected": 1
+  },
+  "retries": 1,
+  "waited_seconds": 2.0
  }
 }
