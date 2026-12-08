@@ -1,5 +1,5 @@
 {
- "created_at": "2026-12-08T16:23:50.964969+00:00",
+ "created_at": "2026-12-08T16:38:34.661041+00:00",
  "status": "blocked",
  "runtime": "brl_engine (public code, sealed data)",
  "ledger_branch": "brl-live-data",
@@ -17,38 +17,38 @@
   "fitted_at": "2026-10-17T04:14:31.818883+00:00",
   "physics_features": 30
  },
- "reason": "IncompleteRead: IncompleteRead(<n> bytes read, <n> more expected)",
- "error_type": "IncompleteRead",
+ "reason": "HTTPError: HTTP Error 403: Forbidden",
+ "error_type": "HTTPError",
  "error_trace": [
   {
-   "file": "physics_inputs.py",
-   "function": "assemble_pitch_table",
-   "line": 133
+   "file": "request.py",
+   "function": "urlopen",
+   "line": 215
   },
   {
-   "file": "physics_inputs.py",
-   "function": "load_pitch_table",
-   "line": 103
+   "file": "request.py",
+   "function": "open",
+   "line": 521
   },
   {
-   "file": "verified_store.py",
-   "function": "read",
-   "line": 64
+   "file": "request.py",
+   "function": "http_response",
+   "line": 630
   },
   {
-   "file": "runner.py",
-   "function": "request",
-   "line": 105
+   "file": "request.py",
+   "function": "error",
+   "line": 559
   },
   {
-   "file": "client.py",
-   "function": "read",
-   "line": 510
+   "file": "request.py",
+   "function": "_call_chain",
+   "line": 492
   },
   {
-   "file": "client.py",
-   "function": "_safe_read",
-   "line": 684
+   "file": "request.py",
+   "function": "http_error_default",
+   "line": 639
   }
  ],
  "preserved_previous_forecasts": false
