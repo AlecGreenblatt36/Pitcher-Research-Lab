@@ -1,0 +1,86 @@
+{
+ "schema": "brl.report-receipt.v1",
+ "run_id": "51596088595",
+ "params": {
+  "publish": true,
+  "dates": [
+   "2026-12-23",
+   "2026-12-24",
+   "2026-12-25"
+  ],
+  "asof_for": {
+   "2026-12-25": "2026-12-24"
+  }
+ },
+ "started_at": "2026-12-24T13:36:44.691784+00:00",
+ "stages": [
+  {
+   "stage": "load 2025",
+   "at_seconds": 10.1,
+   "peak_rss_mb": 1097
+  },
+  {
+   "stage": "load 2026",
+   "at_seconds": 19.7,
+   "peak_rss_mb": 1272
+  },
+  {
+   "stage": "league swing model",
+   "at_seconds": 43.5,
+   "peak_rss_mb": 3338
+  },
+  {
+   "stage": "hitter swing maps 616",
+   "at_seconds": 45.7,
+   "peak_rss_mb": 3338
+  },
+  {
+   "stage": "whiff maps 580",
+   "at_seconds": 85.8,
+   "peak_rss_mb": 4863
+  },
+  {
+   "stage": "swing model, 616 maps",
+   "at_seconds": 121.4,
+   "peak_rss_mb": 6644
+  },
+  {
+   "stage": "models fitted",
+   "at_seconds": 161.6,
+   "peak_rss_mb": 9459
+  },
+  {
+   "stage": "fitted",
+   "at_seconds": 161.7,
+   "peak_rss_mb": 9459
+  },
+  {
+   "stage": "simulator bullpens",
+   "at_seconds": 162.5,
+   "peak_rss_mb": 9459
+  },
+  {
+   "stage": "report 2026-12-23",
+   "at_seconds": 165.8,
+   "peak_rss_mb": 9459
+  }
+ ],
+ "reports": {
+  "2026-12-23": {
+   "games": 0,
+   "bytes": 0,
+   "asof": "2026-12-23",
+   "graded": 0
+  }
+ },
+ "environment": {
+  "python": "3.12.16",
+  "commit": "26360b56d20ad93e84ea2d01bfbd763ce1d6cd98",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.10.0",
+  "pandas": "3.1.2",
+  "cryptography": "46.0.4"
+ },
+ "status": "in progress"
+}
