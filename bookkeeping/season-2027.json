@@ -1,0 +1,33 @@
+{
+ "schema": "brl.bookkeeping-season-receipt.v1",
+ "status": "failed",
+ "error": "HTTPError: HTTP Error 400: Bad Request",
+ "where": [
+  {
+   "file": "request.py",
+   "function": "open",
+   "line": 521
+  },
+  {
+   "file": "request.py",
+   "function": "http_response",
+   "line": 630
+  },
+  {
+   "file": "request.py",
+   "function": "error",
+   "line": 559
+  },
+  {
+   "file": "request.py",
+   "function": "_call_chain",
+   "line": 492
+  },
+  {
+   "file": "request.py",
+   "function": "http_error_default",
+   "line": 639
+  }
+ ],
+ "failed_at": "2027-01-01T13:25:06.823721+00:00"
+}
