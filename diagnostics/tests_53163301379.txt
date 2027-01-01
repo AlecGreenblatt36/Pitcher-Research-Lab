@@ -1,0 +1,85 @@
+........................................................................ [ 11%]
+........................................................................ [ 23%]
+........................................................................ [ 35%]
+........................................................................ [ 46%]
+........................................................................ [ 58%]
+........................................................................ [ 70%]
+............F.......s................................................... [ 82%]
+........................................................................ [ 93%]
+......................................                                   [100%]
+=================================== FAILURES ===================================
+_ test_game_shock_is_off_by_default_fixed_within_a_game_and_spreads_the_bullpen _
+
+    def test_game_shock_is_off_by_default_fixed_within_a_game_and_spreads_the_bullpen():
+        """BULLPEN-07: sigma 0 draws exactly the games of before; with a shock each reliever's term is drawn once per game
+        (the same at every entry of that game, different across games), the closer is picked in fewer worlds of a save spot,
+        and the live kernel keys the choice by sigma."""
+        config = SimulationConfig(max_innings=100, max_plate_appearances=4000)
+        plain = RelieverChoice(DOC); shocked = RelieverChoice(DOC, game_sigma=1.25)
+        assert plain.game_sigma == 0.0 and 'game shock' in shocked.name and 'game shock' not in plain.name
+        for seed in range(5):
+            a = GameSimulator(Provider(), config, manager_policy=ManagerPolicy(reliever_choice=plain)).simulate(matchup(), seed, record_events=True)
+            b = GameSimulator(Provider(), config, manager_policy=ManagerPolicy(reliever_choice=RelieverChoice(DOC, game_sigma=0.0))).simulate(matchup(), seed, record_events=True)
+            assert a.to_dict() == b.to_dict()
+        p = pen(); state = GameState(seed=11)
+        z1 = shocked.shocks(p, state); z2 = shocked.shocks(p, state); z3 = shocked.shocks(p, GameState(seed=12))
+        assert z1 is not None and np.array_equal(z1, z2) and not np.array_equal(z1, z3) and set(state.reliever_shocks) == {x.player_id for x in p}
+        assert plain.shocks(p, state) is None
+        # over many games, the closer's share of save spots falls and the spread of picks rises
+        picks = {0.0: Counter(), 1.25: Counter()}
+        for sigma in picks:
+            ch = RelieverChoice(DOC, game_sigma=sigma)
+            for seed in range(400):
+                st = GameState(seed=seed, inning=9, outs=0); st.home_score = 3; st.away_score = 1
+                rng = np.random.default_rng(seed)
+                picks[sigma][ch.select(list(p), st, 'home', PlayerProfile('b', 'B', 'R'), rng, [PlayerProfile('b', 'B', 'R')] * 3).player_id] += 1
+>       assert picks[1.25]['CL'] < picks[0.0]['CL'] and len(picks[1.25]) >= len(picks[0.0])
+E       AssertionError: assert (368 < 389 and 3 >= 4)
+E        +  where 3 = len(Counter({'CL': 368, 'SU': 28, 'MD': 4}))
+E        +  and   4 = len(Counter({'CL': 389, 'SU': 8, 'MD': 2, 'LH': 1}))
+
+/home/runner/work/Pitcher-Research-Lab/Pitcher-Research-Lab/brl_live_tests/test_reliever_choice.py:212: AssertionError
+=============================== warnings summary ===============================
+brl_live_tests/test_boost.py: 2 warnings
+brl_live_tests/test_fit_model_tool.py: 1 warning
+brl_live_tests/test_history_decay.py: 6 warnings
+brl_live_tests/test_pitch_chain.py: 1 warning
+brl_live_tests/test_provider_physics.py: 2 warnings
+brl_live_tests/test_replay_harness.py: 1 warning
+brl_live_tests/test_research_tool.py: 2 warnings
+  /home/runner/work/Pitcher-Research-Lab/Pitcher-Research-Lab/brl_engine/runtime/research_lab/pa_model/features.py:278: Pandas4Warning: The copy keyword is deprecated and will be removed in a future version. Copy-on-Write is active in pandas since 3.0 which utilizes a lazy copy mechanism that defers copies until necessary. Use .copy() to make an eager copy if necessary.
+    return pd.concat([metadata, numeric], axis=1, copy=False), feature_columns
+
+brl_live_tests/test_boost.py: 1 warning
+brl_live_tests/test_fit_model_tool.py: 1 warning
+brl_live_tests/test_history_decay.py: 2 warnings
+brl_live_tests/test_pa_physics.py: 7 warnings
+brl_live_tests/test_provider_physics.py: 2 warnings
+brl_live_tests/test_replay_harness.py: 1 warning
+brl_live_tests/test_research_tool.py: 4 warnings
+  /home/runner/work/Pitcher-Research-Lab/Pitcher-Research-Lab/brl_engine/runtime/research_lab/pa_model/physics.py:629: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+    joined = ordered[['game_pk', 'at_bat_number', 'batter', 'pitcher']].join(ph.drop(columns=['date_key'], errors='ignore'), on=['game_pk', 'at_bat_number'], rsuffix='_ph')
+
+brl_live_tests/test_boost.py: 4 warnings
+brl_live_tests/test_fit_model_tool.py: 4 warnings
+brl_live_tests/test_hazard_check.py: 3 warnings
+brl_live_tests/test_history_decay.py: 4 warnings
+brl_live_tests/test_pitch_chain.py: 2 warnings
+brl_live_tests/test_pitch_counts.py: 1 warning
+brl_live_tests/test_provider_physics.py: 4 warnings
+brl_live_tests/test_replay_harness.py: 2 warnings
+brl_live_tests/test_research_tool.py: 4 warnings
+  /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+    warnings.warn(depr_msg, FutureWarning)
+
+brl_live_tests/test_history_backfill.py::test_postseason_relabel_build_and_receipt
+brl_live_tests/test_history_backfill.py::test_postseason_only_build_and_receipt
+  /home/runner/work/Pitcher-Research-Lab/Pitcher-Research-Lab/brl_engine/runtime/research_lab/pa_model/data.py:182: Pandas4Warning: The copy keyword is deprecated and will be removed in a future version. Copy-on-Write is active in pandas since 3.0 which utilizes a lazy copy mechanism that defers copies until necessary. Use .copy() to make an eager copy if necessary.
+    pa = pd.concat(pa_frames, ignore_index=True, copy=False)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../home/runner/work/Pitcher-Research-Lab/Pitcher-Research-Lab/brl_live_tests/test_reliever_choice.py::test_game_shock_is_off_by_default_fixed_within_a_game_and_spreads_the_bullpen - AssertionError: assert (368 < 389 and 3 >= 4)
+ +  where 3 = len(Counter({'CL': 368, 'SU': 28, 'MD': 4}))
+ +  and   4 = len(Counter({'CL': 389, 'SU': 8, 'MD': 2, 'LH': 1}))
+1 failed, 612 passed, 1 skipped, 63 warnings in 119.43s (0:01:59)
